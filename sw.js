@@ -1,4 +1,4 @@
-const CACHE='ne-tupey-v0125';
+const CACHE='ne-tupey-v0126';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./art/reading-side.svg','./art/humaaans-sitting.svg','./art/reading-mind-dark.svg','./art/reading-mind-light.svg','./art/journey-library.webp','./art/journey-studio.webp','./art/journey-books.webp','./art/journey-person.webp','./art/journey-focus.svg','./art/journey-city.svg','./art/journey-strategy.svg','./art/journey-final.svg','./art/story/ilya.svg','./art/story/launch.webp','./art/story/marina-scene.webp','./art/story/marina.webp','./art/story/meeting.webp','./art/story/office.webp','./art/story/print.webp','./art/story/sergey.svg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('ne-tupey-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
